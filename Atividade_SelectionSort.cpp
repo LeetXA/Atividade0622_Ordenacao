@@ -12,16 +12,32 @@ void selectionSort(int v[], int tamanho) {
     for (int i = 0; i < tamanho - 1; i++) {
         int menor = i;
 
+        cout << "\nPasso " << i + 1 << ":" << endl;
+        cout << "Posicao atual: " << i << endl;
+        cout << "Valor inicial considerado menor: " << v[menor] << endl;
+
         for (int j = i + 1; j < tamanho; j++) {
+            cout << "Comparando " << v[j] << " com " << v[menor] << endl;
+
             if (v[j] < v[menor]) {
                 menor = j;
+                cout << "Novo menor encontrado: " << v[menor] << endl;
             }
         }
 
         if (menor != i) {
+            cout << "Trocando " << v[i] << " com " << v[menor] << endl;
+
             int aux = v[i];
             v[i] = v[menor];
             v[menor] = aux;
+
+            cout << "Vetor apos a troca: ";
+            exibirVetor(v, tamanho);
+        } else {
+            cout << "Nao houve troca, pois o menor ja esta na posicao correta." << endl;
+            cout << "Vetor permanece: ";
+            exibirVetor(v, tamanho);
         }
     }
 }
@@ -35,7 +51,7 @@ int main() {
 
     selectionSort(v, tamanho);
 
-    cout << "Vetor apos a ordenação: ";
+    cout << "\nVetor após a ordenação: ";
     exibirVetor(v, tamanho);
 
     return 0;
